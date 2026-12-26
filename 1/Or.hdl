@@ -1,0 +1,21 @@
+// This file is part of www.nand2tetris.org
+// and the book "The Elements of Computing Systems"
+// by Nisan and Schocken, MIT Press.
+// File name: projects/1/Or.hdl
+/**
+ * Or gate:
+ * if (a or b) out = 1, else out = 0 
+ */
+CHIP Or {
+    IN a, b;
+    OUT out;
+
+    PARTS:
+    //we put two negatives on the boolean function
+    //a or b = not(not(a or b)) so its still a or b
+    //we simplify the first negative using de morgan laws
+    //we get not(not(a) and not(b)) which is not(a) nand not(b)
+    Not(in=a, out=aa);
+    Not(in=b, out=bb);
+    Nand(a=aa, b=bb, out=out);
+}
