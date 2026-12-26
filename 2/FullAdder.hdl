@@ -1,0 +1,19 @@
+// This file is part of www.nand2tetris.org
+// and the book "The Elements of Computing Systems"
+// by Nisan and Schocken, MIT Press.
+/**
+ * Computes the sum of three bits.
+ */
+CHIP FullAdder {
+    IN a, b, c;  // 1-bit inputs
+    OUT sum,     // Right bit of a + b + c
+        carry;   // Left bit of a + b + c
+
+    PARTS:
+    // I could have just used 2 half adders but why not use mux
+    Xor(a=a,b=b, out=t1);
+    Xor(a=t1,b=c, out=sum);
+    And(a=a,b=b,out=one);
+    Or(a=t1, b=one,out=two);
+    Mux(a=one, b=two, sel=c, out=carry);
+}

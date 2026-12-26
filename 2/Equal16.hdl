@@ -1,0 +1,40 @@
+CHIP Equal16 {
+    IN a[16], b[16];
+    OUT out;
+
+    PARTS:
+    //returns 1 if both inputs are equal
+    //honestly this seems to be useless but i made it to bypass 
+    //HDL's limitation of not being able to slice an output
+    Equal(a=a[0], b=b[0], out=out0);
+    Equal(a=a[1], b=b[1], out=out1);
+    Equal(a=a[2], b=b[2], out=out2);
+    Equal(a=a[3], b=b[3], out=out3);
+    Equal(a=a[4], b=b[4], out=out4);
+    Equal(a=a[5], b=b[5], out=out5);
+    Equal(a=a[6], b=b[6], out=out6);
+    Equal(a=a[7], b=b[7], out=out7);
+    Equal(a=a[8], b=b[8], out=out8);
+    Equal(a=a[9], b=b[9], out=out9);
+    Equal(a=a[10], b=b[10], out=out10);
+    Equal(a=a[11], b=b[11], out=out11);
+    Equal(a=a[12], b=b[12], out=out12);
+    Equal(a=a[13], b=b[13], out=out13);
+    Equal(a=a[14], b=b[14], out=out14);
+    Equal(a=a[15], b=b[15], out=out15);
+    And(a=out0, b=out1, out=z0);
+    And(a=z0, b=out2, out=z1);
+    And(a=z1, b=out3, out=z2);
+    And(a=z2, b=out4, out=z3);
+    And(a=z3, b=out5, out=z4);
+    And(a=z4, b=out6, out=z5);
+    And(a=z5, b=out7, out=z6);
+    And(a=z6, b=out8, out=z7);
+    And(a=z7, b=out9, out=z8);
+    And(a=z8, b=out10, out=z9);
+    And(a=z9, b=out11, out=z10);
+    And(a=z10, b=out12, out=z11);
+    And(a=z11, b=out13, out=z12);
+    And(a=z12, b=out14, out=z13);
+    And(a=z13, b=out15, out=out);
+}

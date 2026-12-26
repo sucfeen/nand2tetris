@@ -1,0 +1,12 @@
+CHIP Negative{
+    IN in[16];
+    OUT out;
+
+    PARTS:
+    //This CHIP buffers the last bit of 16 bit input
+    //It feels useless but I made it because when i made the ALU
+    //I couldnt access the last bit of an out put because of 
+    //hdl limitations so i created a new chip where that
+    //output becomes input, allowing me to access its last bit
+    And(a=true, b=in[15], out=out);
+}

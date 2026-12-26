@@ -1,0 +1,10 @@
+CHIP Equal {
+    IN a, b;
+    OUT out;
+
+    PARTS:
+    //This chip returns 1 if both inputs are equal, otherwise 0
+    //I made it so i can make a 16 bits eqlual chip
+    Xor(a=a, b=b, out=notout);
+    Not(in=notout, out=out);
+}
